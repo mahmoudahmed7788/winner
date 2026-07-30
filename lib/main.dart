@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
-import 'chat_screen.dart';
+import 'package:go_router/go_router.dart';
+import 'package:untitled2/Routes/App_Route.dart';
 void main() {
-  runApp(const MyApp());
+  runApp( MyApp());
 }
-class player {
-  String name;
-  int score;
-   player({required this.name , this.score=0});
-}
+
+
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+   MyApp({super.key});
+  final GoRouter router = AppRouter().appRoute;
 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: "The Winner",
       debugShowCheckedModeBanner: false,
-      home:  PlayerCountPage(),
+      routerConfig: router,
+      theme: ThemeData.dark(),
     );
   }
 }
